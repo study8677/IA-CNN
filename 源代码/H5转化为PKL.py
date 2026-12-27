@@ -1,9 +1,6 @@
-import tensorflow as tf
-import pickle
+"""兼容入口。使用 --help 查看参数。"""
 
-# 加载Keras模型
-model = tf.keras.models.load_model(' ')
+if __name__ == "__main__":
+    from ia_cnn.cli import legacy
 
-# 序列化为pickle文件
-with open('yuxunlian-model.pkl', 'wb') as f:
-    pickle.dump(model, f)
+    raise SystemExit(legacy("convert"))
