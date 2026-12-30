@@ -17,9 +17,9 @@ IA-CNN（Image Augmentation Convolutional Neural Network）是一种旨在解决
 通过这些优化策略，IA-CNN在解决不平衡数据分类问题上取得了良好的效果，展现出较高的理论意义和实际应用价值。未来的工作可以进一步探讨更多图像增强技术和优化网络结构，以继续提升分类性能。
 当时主要注重于算法创新，对模型理解不够，但确实有提升，希望以后能更改一下模型
 
-## cifar-lf-1 样本导出 / Sample exporter
+## cifar-lf-1 样本导出脚本 / Sample exporter
 
-`源代码/cifar-lf-1.py` 从 `cifar10_lt.npz` 的 `x_val` / `y_val` 中按类别顺序（0 到 9）各取前 8 个样本，共 80 个，写入 `cifar-lf-1.npz`（`x_train`、`y_train`）。如果任一类别不足 8 个样本，脚本会报错退出，不写入新的输出文件，也不会覆盖已有的输出文件。
+`源代码/cifar-lf-1.py` 目前不会生成样本集：项目里没有说明如何从 `x_val` / `y_val` 中挑选 80 个样本（每个类别 8 个）的规则。脚本会检查输入（`x_val`、`y_val` 是否存在，形状是否匹配，每个类别是否至少有 8 个样本），然后用明确的错误信息退出。它不会创建或覆盖输出文件。等有了文档化的挑选规则后，再在这里实现选择逻辑。
 
 ```bash
 python 源代码/cifar-lf-1.py --input cifar10_lt.npz --output cifar-lf-1.npz
